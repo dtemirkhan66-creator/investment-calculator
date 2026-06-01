@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инвестициялық калькулятор</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Инвестициялық калькулятор</h1>
+        <div class="calculator-form">
+            <div class="input-group">
+                <label for="initialInvestment">Бастапқы жарна (₸):</label>
+                <input type="number" id="initialInvestment" placeholder="Мысалы: 100000" value="100000">
+            </div>
+            <div class="input-group">
+                <label for="monthlyContribution">Ай сайынғы жарна (₸):</label>
+                <input type="number" id="monthlyContribution" placeholder="Мысалы: 10000" value="10000">
+            </div>
+            <div class="input-group">
+                <label for="interestRate">Жылдық пайыздық мөлшерлеме (%):</label>
+                <input type="number" id="interestRate" placeholder="Мысалы: 12" value="12">
+            </div>
+            <div class="input-group">
+                <label for="years">Мерзімі (жылмен):</label>
+                <input type="number" id="years" placeholder="Мысалы: 5" value="5">
+            </div>
+            <div class="input-group">
+                <label for="compoundingFrequency">Күрделі пайыз жиілігі:</label>
+                <select id="compoundingFrequency">
+                    <option value="1">Жылына 1 рет (Жылдық)</option>
+                    <option value="4">Тоқсан сайын (4 рет)</option>
+                    <option value="12" selected>Ай сайын (12 рет)</option>
+                    <option value="365">Күн сайын (365 рет)</option>
+                </select>
+            </div>
+            <button id="calculateBtn">Есептеу</button>
+        </div>
+
+        <div id="results" class="results-container" style="display: none;">
+            <h2>Нәтижелер:</h2>
+            <div class="result-item">
+                <span>Жалпы жиналған сома:</span>
+                <span id="totalAmount">0 ₸</span>
+            </div>
+            <div class="result-item">
+                <span>Барлық салынған жарналар:</span>
+                <span id="totalContributions">0 ₸</span>
+            </div>
+            <div class="result-item">
+                <span>Таза пайда (пайыздар):</span>
+                <span id="totalInterest">0 ₸</span>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Жыл сайынғы есеп:</h3>
+                    <button id="downloadCsvBtn" class="secondary-btn">CSV түрінде жүктеу</button>
+                </div>
+                <table id="breakdownTable">
+                    <thead>
+                        <tr>
+                            <th>Жыл</th>
+                            <th>Салынған сома</th>
+                            <th>Пайыз</th>
+                            <th>Қалдық</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
